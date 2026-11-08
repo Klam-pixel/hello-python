@@ -8,4 +8,4 @@ def decode_beacon(signal: str) -> str:
     """
     # TODO: get the characters at indexes 0, 2, and 4 with square brackets.
     # Join them together with + and return the decoded message.
-    pass
+    return signal[0] + signal[2]+ signal[4]

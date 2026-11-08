@@ -5,4 +5,4 @@ def signal_character(signal: str, index: int) -> str:
     """Return the character at index in a short signal string."""
     # TODO: use square brackets to get signal at the given index.
     # Remember: the first character is at index 0.
-    pass
+    return signal[index]
