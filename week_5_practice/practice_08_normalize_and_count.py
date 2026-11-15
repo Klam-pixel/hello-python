@@ -8,4 +8,5 @@ def normalize_and_count(word: str) -> tuple[str, int]:
     """
     # TODO: use lower() to make the word lowercase, then len() to count it.
     # Return both values as a tuple: (lowercase_word, character_count).
-    pass
+    #return word.lower() + len(word)
+    return (word.lower(), len(word))

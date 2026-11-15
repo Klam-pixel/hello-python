@@ -23,7 +23,9 @@ from practice_08_normalize_and_count import normalize_and_count
 
 class WeekFivePracticeChecks(unittest.TestCase):
     def test_01_spam_and_eggs(self):
-        self.assertEqual(spam_and_eggs(), "Spam and eggs")
+        result = spam_and_eggs()
+        self.assertEqual(result, "Spam and eggs")
+        self.assertEqual(result.split(), ["Spam", "and", "eggs"])
 
     def test_02_robot_greeting(self):
         self.assertEqual(robot_greeting("Bolt"), "Hello, Bolt!")
@@ -37,6 +39,10 @@ class WeekFivePracticeChecks(unittest.TestCase):
         self.assertEqual(
             mission_label("Moon Rescue", "Bolt", "Europa"),
             "Mission: Moon Rescue | Robot: Bolt | Destination: Europa",
+        )
+        self.assertEqual(
+            mission_label("Supply Run", "R2-D2", "Mars"),
+            "Mission: Supply Run | Robot: R2-D2 | Destination: Mars",
         )
 
     def test_05_uppercase_signal(self):

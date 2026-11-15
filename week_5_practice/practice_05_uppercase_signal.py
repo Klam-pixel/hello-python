@@ -7,4 +7,4 @@ def uppercase_signal(signal: str) -> str:
     Example: uppercase_signal("help") returns "HELP".
     """
     # TODO: call the string's upper() method and return the result.
-    pass
+    return signal.upper() 

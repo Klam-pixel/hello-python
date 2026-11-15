@@ -7,4 +7,4 @@ def count_characters(message: str) -> int:
     Example: count_characters("red alert") returns 9.
     """
     # TODO: use len() to find the length of message.
-    pass
+    return len(message)

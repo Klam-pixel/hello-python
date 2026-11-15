@@ -7,4 +7,4 @@ def spam_and_eggs() -> str:
     Hint: include a space at the end of "Spam " and "and ".
     """
     # TODO: join "Spam ", "and ", and "eggs" with +.
-    pass
+    return "Spam " + "and " + "eggs"

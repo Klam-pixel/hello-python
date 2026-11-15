@@ -7,4 +7,4 @@ def lowercase_message(message: str) -> str:
     Example: lowercase_message("READY, ROBOT!") returns "ready, robot!".
     """
     # TODO: call the string's lower() method and return the result.
-    pass
+    return message.lower()
