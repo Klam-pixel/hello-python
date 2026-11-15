@@ -1,7 +1,7 @@
 """Run the checks for every practice exercise in numeric order.
 
 Run from the project root with: python3 week_1_test_runner.py
-The runner stops at the first failing practice file. Fix it, then run again.
+The runner checks every practice file and reports all failures.
 """
 
 import sys
@@ -103,4 +103,4 @@ class PracticeChecks(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2, failfast=True)
+    unittest.main(verbosity=2, failfast=False)

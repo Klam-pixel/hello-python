@@ -1,7 +1,7 @@
 """Run the Week 4 practice checks.
 
 Run from the project root with: python3 week_4_test_runner.py
-The runner stops at the first failing check.
+The runner checks every practice file and reports all failures.
 """
 
 import sys
@@ -15,6 +15,7 @@ from practice_01_meal_total import add_tax, add_tip, round_total
 from practice_02_signal_character import signal_character
 from practice_03_robot_badge_edges import badge_edges
 from practice_04_decode_beacon import decode_beacon
+from practice_05_string_formatting_percent import format_date, format_greeting
 
 
 class WeekFourPracticeChecks(unittest.TestCase):
@@ -44,6 +45,12 @@ class WeekFourPracticeChecks(unittest.TestCase):
         self.assertEqual(decode_beacon("S4O2S"), "SOS")
         self.assertEqual(decode_beacon("P1A2W"), "PAW")
 
+    def test_05_string_formatting_percent(self):
+        self.assertEqual(format_greeting("Mike"), "Hello Mike")
+        self.assertEqual(format_greeting("Bolt"), "Hello Bolt")
+        self.assertEqual(format_date(6), "03 - 06 - 2019")
+        self.assertEqual(format_date(14), "03 - 14 - 2019")
+
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2, failfast=True)
+    unittest.main(verbosity=2, failfast=False)

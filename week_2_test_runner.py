@@ -1,7 +1,7 @@
 """Run the Week 2 arithmetic practice checks.
 
 Run from the project root with: python3 week_2_test_runner.py
-The runner stops at the first failing check.
+The runner checks every practice file and reports all failures.
 """
 
 import sys
@@ -40,4 +40,4 @@ class WeekTwoPracticeChecks(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2, failfast=True)
+    unittest.main(verbosity=2, failfast=False)
