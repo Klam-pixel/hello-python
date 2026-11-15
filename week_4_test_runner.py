@@ -1,7 +1,7 @@
 """Run the Week 4 practice checks.
 
 Run from the project root with: python3 week_4_test_runner.py
-The runner checks every practice file and reports all failures.
+The runner stops at the first failing check.
 """
 
 import sys
@@ -16,6 +16,7 @@ from practice_02_signal_character import signal_character
 from practice_03_robot_badge_edges import badge_edges
 from practice_04_decode_beacon import decode_beacon
 from practice_05_string_formatting_percent import format_date, format_greeting
+from practice_06_multiple_string_formatting import knights_say
 
 
 class WeekFourPracticeChecks(unittest.TestCase):
@@ -51,6 +52,15 @@ class WeekFourPracticeChecks(unittest.TestCase):
         self.assertEqual(format_date(6), "03 - 06 - 2019")
         self.assertEqual(format_date(14), "03 - 14 - 2019")
 
+    def test_06_multiple_string_formatting_knights(self):
+        self.assertEqual(knights_say("Knights", "say", "Ni"), "The Knights who say Ni!")
+        self.assertEqual(knights_say("Villagers", "sing", "la"), "The Villagers who sing la!")
+        self.assertEqual(knights_say("Owls", "hoot", "Hoot"), "The Owls who hoot Hoot!")
+        self.assertEqual(knights_say("Robots", "beep", "BEEP"), "The Robots who beep BEEP!")
+
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2, failfast=False)
+    continue_on_failure = "--continue-on-failure" in sys.argv
+    if continue_on_failure:
+        sys.argv.remove("--continue-on-failure")
+    unittest.main(verbosity=2, failfast=not continue_on_failure)

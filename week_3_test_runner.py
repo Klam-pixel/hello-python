@@ -40,4 +40,7 @@ class WeekThreePracticeChecks(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2, failfast=False)
+    continue_on_failure = "--continue-on-failure" in sys.argv
+    if continue_on_failure:
+        sys.argv.remove("--continue-on-failure")
+    unittest.main(verbosity=2, failfast=not continue_on_failure)

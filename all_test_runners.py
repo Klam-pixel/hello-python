@@ -113,7 +113,7 @@ def main() -> int:
     for runner in RUNNERS:
         print(f"\n=== Running {runner} ===", flush=True)
         result = subprocess.run(
-            [sys.executable, str(ROOT / runner)],
+            [sys.executable, str(ROOT / runner), "--continue-on-failure"],
             cwd=ROOT,
             capture_output=True,
             text=True,
