@@ -18,6 +18,7 @@ RUNNERS = (
     "week_3_test_runner.py",
     "week_4_test_runner.py",
     "week_5_test_runner.py",
+    "week_6_test_runner.py",
 )
 REPORT_PATH = ROOT / "result" / "all_tests_report.html"
 TEST_LINE = re.compile(r"^(.+?) \.\.\. (ok|FAIL|ERROR|skipped)(?: \((.*?)\))?$")
