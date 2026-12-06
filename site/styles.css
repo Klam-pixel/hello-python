@@ -18,3 +18,11 @@
 .check-icon{width:12px;height:12px;flex:none}
 .rating-symbol{width:16px;height:16px;flex:none}
 .status-mark{display:block;width:6px;height:6px;border-radius:50%;background:#bf7852}
+.profile-intro{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:center;gap:clamp(28px,5vw,74px);padding:25px 0 24px;border-bottom:1px solid var(--line)}
+.profile-lead h1{max-width:620px;font:500 30px/1.15 var(--serif);letter-spacing:-.035em;margin:0 0 8px}
+.profile-lead p,.profile-detail p{font-size:12px;line-height:1.65;color:#6d766c;margin:0}
+.profile-detail p{max-width:57ch}
+.profile-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--green);font-size:10px;font-weight:700;text-underline-offset:3px}
+.profile-link svg{width:12px;height:12px;flex:none}
+.profile-link:hover{text-decoration:underline;color:var(--green-dark)}
+@media(max-width:760px){.profile-intro{grid-template-columns:1fr;gap:9px;padding:20px 0 18px}.profile-lead h1{font-size:26px;max-width:440px}.profile-lead p,.profile-detail p{font-size:11px}.profile-link{margin-top:8px}}
