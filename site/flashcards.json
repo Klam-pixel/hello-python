@@ -1,50 +1,386 @@
 [
-  {"id":"w1-p04","week":1,"practice":"practice_04_coin_pouch.py","title":"Count coins in pouches","question":"How would you find the total number of coins when each pouch holds the same amount?","answer":"Multiply the coins in one pouch by the number of pouches.\n\n`count_coins(3, 2)` returns `6`."},
-  {"id":"w1-p05","week":1,"practice":"practice_05_lantern.py","title":"Check lantern fuel","question":"What should `lantern_status(fuel)` return when fuel is positive, zero, or negative?","answer":"Return `\"lit\"` only when fuel is greater than zero; otherwise return `\"dark\"`.\n\n`lantern_status(2)` → `\"lit\"`; `lantern_status(0)` → `\"dark\"`."},
-  {"id":"w1-p06","week":1,"practice":"practice_06_herb_garden.py","title":"Count ripe berries","question":"How can you count only the list items that are exactly `\"ripe\"`?","answer":"Start a counter at zero, loop through the berries, and increment when an item equals `\"ripe\"`.\n\n`[\"ripe\", \"green\", \"ripe\"]` contains `2` ripe berries."},
-  {"id":"w1-p07","week":1,"practice":"practice_07_star_map.py","title":"Label a constellation","question":"How do you return `Constellation: ` followed by a constellation name?","answer":"Concatenate the label and the supplied name.\n\n`star_map_label(\"Orion\")` → `\"Constellation: Orion\"`."},
-  {"id":"w1-p08","week":1,"practice":"practice_08_robot_badge.py","title":"Make a robot badge","question":"Which string method converts a robot's name to uppercase?","answer":"Call `.upper()` on the string.\n\n`make_robot_badge(\"beep\")` → `\"BEEP\"`."},
-  {"id":"w1-p09","week":1,"practice":"practice_09_space_cargo.py","title":"Count crystals","question":"How can you count cargo entries that equal `\"crystal\"`?","answer":"Loop over the cargo and increment a counter for each exact match.\n\n`[\"crystal\", \"water\", \"crystal\"]` gives `2`."},
-  {"id":"w1-p1-1","week":1,"practice":"practice_1_1_treasure_tag.py","title":"Build a treasure tag","question":"How do you add `Found: ` in front of an item's name?","answer":"Join the prefix and item with `+`.\n\n`treasure_tag(\"shell\")` → `\"Found: shell\"`."},
-  {"id":"w1-p1-2","week":1,"practice":"practice_1_2_owl_name.py","title":"Measure an owl's name","question":"Which built-in function returns the number of characters in a name?","answer":"Use `len(name)`.\n\n`owl_name_length(\"Hoot\")` → `4`."},
-  {"id":"w1-p1","week":1,"practice":"practice_1_functions.py","title":"Greetings and name length","question":"How do `make_greeting(name)` and `name_length(name)` produce their results?","answer":"Build a greeting by joining `\"ola world \"` and the name. Use `len(name)` to count its characters.\n\n`make_greeting(\"Kyle\")` → `\"ola world Kyle\"`; `name_length(\"Hoot\")` → `4`."},
-  {"id":"w1-p2-1","week":1,"practice":"practice_2_1_magic_spoons.py","title":"Track remaining spoons","question":"What arithmetic gives the spoons left after some are used?","answer":"Subtract the used amount from the starting amount.\n\n`remaining_spoons(8, 3)` → `5`."},
-  {"id":"w1-p2-2","week":1,"practice":"practice_2_2_rocket_points.py","title":"Add up rocket points","question":"How do you calculate points from equal-value deliveries?","answer":"Multiply points per delivery by the number of deliveries.\n\n`rocket_points(4, 3)` → `12`."},
-  {"id":"w1-p2","week":1,"practice":"practice_2_arithmetic.py","title":"Add numbers and a bonus","question":"How can `add_numbers` and `add_bonus` return sums without printing them?","answer":"Return the arithmetic result. `add_bonus` can call `add_numbers(first, second)` and add the bonus to that subtotal.\n\n`add_numbers(2, 5)` → `7`; `add_bonus(2, 5, 3)` → `10`."},
-  {"id":"w1-p3","week":1,"practice":"practice_3_lists_and_loops.py","title":"Loop over names","question":"How would you create a greeting for each name, then count names with at least five characters?","answer":"Loop over the list. Append one greeting per name to a new list; use `len(name) >= 5` to count long names.\n\nFor `[\"Mia\", \"Robin\"]`, greetings are `[\"ola world Mia\", \"ola world Robin\"]` and the long-name count is `1`."},
-  {"id":"w2-p01","week":2,"practice":"practice_01_arithmetic.py","title":"Add a bonus","question":"What should `add_numbers` and `add_bonus` return?","answer":"Return the sum of the inputs: `first + second`, and `first + second + bonus`.\n\n`add_numbers(4, 6)` → `10`; `add_bonus(4, 6, 2)` → `12`."},
-  {"id":"w2-p02","week":2,"practice":"practice_02_magic_spoons.py","title":"Subtract used spoons","question":"What expression gives the number of spoons remaining?","answer":"Subtract `used_spoons` from `starting_spoons`.\n\n`remaining_spoons(12, 5)` → `7`."},
-  {"id":"w2-p03","week":2,"practice":"practice_03_rocket_points.py","title":"Multiply delivery points","question":"How do you calculate points earned across several identical deliveries?","answer":"Multiply points per delivery by delivery count.\n\n`rocket_points(7, 3)` → `21`."},
-  {"id":"w2-p04","week":2,"practice":"practice_04_coin_pouch.py","title":"Multiply grouped coins","question":"How do you calculate coins across several equal pouches?","answer":"Multiply coins per pouch by pouch count.\n\n`count_coins(9, 4)` → `36`."},
-  {"id":"w3-p01","week":3,"practice":"practice_01_points_total.py","title":"Calculate a points total","question":"How do starting points, completed exercises, and points per exercise combine?","answer":"First calculate earned points (`exercises_completed * points_per_exercise`), then add them to the starting points.\n\n`points_total(10, 3, 5)` → `25`."},
-  {"id":"w3-p02","week":3,"practice":"practice_02_convert_exercise_count.py","title":"Convert text to a number","question":"How do you turn a numeric string such as `\"12\"` into an integer?","answer":"Use the `int()` constructor and return its result.\n\n`convert_exercise_count(\"12\")` → `12` (an integer)."},
-  {"id":"w3-p03","week":3,"practice":"practice_03_goal_reached.py","title":"Check a goal","question":"What condition means a points goal has been reached?","answer":"Compare points with the goal using `points >= goal`. This includes an exact tie.\n\n`goal_reached(100, 100)` → `True`; `goal_reached(99, 100)` → `False`."},
-  {"id":"w3-p04","week":3,"practice":"practice_04_print_summary.py","title":"Print a progress summary","question":"How should `print_summary` display a skill name and points?","answer":"Format and print the text `Skill: points points`. This exercise prints the result rather than returning it.\n\n`print_summary(\"Python Syntax\", 165)` prints `Python Syntax: 165 points`."},
-  {"id":"w4-p01","week":4,"practice":"practice_01_meal_total.py","title":"Calculate a meal total","question":"How do you add tax, calculate a tip on the taxed price, and round to cents?","answer":"Taxed price is `meal * (1 + tax_rate)`. Add a tip based on that price: `taxed_price * (1 + tip_rate)`. Round the final total with `round(total, 2)`.\n\nFor a $20 meal, 10% tax and 20% tip on the taxed price: `round(20 * 1.10 * 1.20, 2)` → `26.40`."},
-  {"id":"w4-p02","week":4,"practice":"practice_02_signal_character.py","title":"Read one signal character","question":"How do you return a character at a given position in a string?","answer":"Use string indexing: `signal[index]`. Python indexes start at zero.\n\n`signal_character(\"MARS\", 2)` → `\"R\"`."},
-  {"id":"w4-p03","week":4,"practice":"practice_03_robot_badge_edges.py","title":"Read the badge edges","question":"How can you join the first and last characters of a badge?","answer":"Index the first character with `[0]` and the last with `[-1]`, then concatenate them.\n\n`badge_edges(\"ROBOT\")` → `\"RT\"`."},
-  {"id":"w4-p04","week":4,"practice":"practice_04_decode_beacon.py","title":"Decode a beacon","question":"How do you build a message from characters at positions 0, 2, and 4?","answer":"Select those three indexed characters and join them in order.\n\nFor `\"SxOxS\"`, the decoded message is `\"SOS\"`."},
-  {"id":"w4-p05","week":4,"practice":"practice_05_string_formatting_percent.py","title":"Format with percent placeholders","question":"How does `%s` formatting insert a name, and how can `%d` insert a day number?","answer":"Put placeholders in a format string, then use `%` with the matching value or tuple of values.\n\n`\"Hello %s\" % \"Mike\"` → `\"Hello Mike\"`. A date template can use `%02d` to pad a day, such as `\"03 - 06 - 2019\"`."},
-  {"id":"w4-p06","week":4,"practice":"practice_06_multiple_string_formatting.py","title":"Format multiple values","question":"How do you insert a group, action, and final word into one sentence using `%` formatting?","answer":"Use one placeholder for each value and provide the values as a tuple in the same order.\n\n`\"The %s who %s %s!\" % (\"Knights\", \"say\", \"Ni\")` → `\"The Knights who say Ni!\"`."},
-  {"id":"w5-p01","week":5,"practice":"practice_01_spam_and_eggs.py","title":"Join string literals","question":"How can adjacent string pieces make the phrase `Spam and eggs`?","answer":"Join the three string literals with `+` and return the combined string.\n\n`\"Spam\" + \" and \" + \"eggs\"` → `\"Spam and eggs\"`."},
-  {"id":"w5-p02","week":5,"practice":"practice_02_robot_greeting.py","title":"Greet a robot","question":"How do you include a robot name in `Hello, NAME!`?","answer":"Combine the fixed greeting text with `robot_name` and the ending punctuation.\n\n`robot_greeting(\"Bolt\")` → `\"Hello, Bolt!\"`."},
-  {"id":"w5-p03","week":5,"practice":"practice_03_beacon_message.py","title":"Build a beacon message","question":"How do you include a code word and location in one message?","answer":"Join the code word, `\" from the \"`, and the location.\n\n`beacon_message(\"SOS\", \"moon base\")` → `\"SOS from the moon base\"`."},
-  {"id":"w5-p04","week":5,"practice":"practice_04_mission_label.py","title":"Build a mission label","question":"What pieces and separators make up the mission label?","answer":"Combine the mission, robot name, and destination with the labels `Mission:`, `Robot:`, and `Destination:` separated by ` | `.\n\n`mission_label(\"Moon Rescue\", \"Bolt\", \"Europa\")` → `\"Mission: Moon Rescue | Robot: Bolt | Destination: Europa\"`."},
-  {"id":"w5-p05","week":5,"practice":"practice_05_uppercase_signal.py","title":"Uppercase a signal","question":"Which string method makes every letter uppercase?","answer":"Call `.upper()` and return the new string.\n\n`uppercase_signal(\"sos\")` → `\"SOS\"`."},
-  {"id":"w5-p06","week":5,"practice":"practice_06_lowercase_message.py","title":"Lowercase a message","question":"Which string method makes every letter lowercase?","answer":"Call `.lower()` and return the new string.\n\n`lowercase_message(\"HELLO\")` → `\"hello\"`."},
-  {"id":"w5-p07","week":5,"practice":"practice_07_count_characters.py","title":"Count every character","question":"How can you count all characters in a message, including spaces?","answer":"Use `len(message)`. Spaces are characters, so they are counted too.\n\n`count_characters(\"hi there\")` → `8`."},
-  {"id":"w5-p08","week":5,"practice":"practice_08_normalize_and_count.py","title":"Normalize and count","question":"How can you return a word in lowercase together with its character count?","answer":"Call `.lower()` and `len()` on the input, then return both values as a tuple: `(lowercase_word, character_count)`.\n\n`normalize_and_count(\"BoLt\")` → `(\"bolt\", 4)`."},
-  {"id":"w6-p01","week":6,"practice":"practice_01_current_time.py","title":"Get the current date and time","question":"Which `datetime` call creates a value for the current moment?","answer":"Import `datetime` and call `datetime.now()`. Return that datetime value.\n\nIt contains the current date and time when the function runs."},
-  {"id":"w6-p02","week":6,"practice":"practice_02_date_parts.py","title":"Extract date parts","question":"How do you get a datetime's year, month, and day in that order?","answer":"Read `.year`, `.month`, and `.day`, then return them in that order (for example, in a tuple).\n\nFor December 4, 2026: `(2026, 12, 4)`."},
-  {"id":"w6-p03","week":6,"practice":"practice_03_time_parts.py","title":"Extract time parts","question":"How do you get a datetime's hour, minute, and second in that order?","answer":"Read `.hour`, `.minute`, and `.second`, then return them in that order.\n\nFor 09:05:07: `(9, 5, 7)`."},
-  {"id":"w6-p04","week":6,"practice":"practice_04_format_date.py","title":"Format an ISO-style date","question":"How can you format a datetime as `YYYY-MM-DD`?","answer":"Use `moment.strftime(\"%Y-%m-%d\")`.\n\nDecember 4, 2026 → `\"2026-12-04\"`."},
-  {"id":"w6-p05","week":6,"practice":"practice_05_format_datetime.py","title":"Format date and time","question":"How do you format a datetime as `YYYY-MM-DD HH:MM`?","answer":"Use `strftime` directives: `%Y-%m-%d %H:%M`. `%H` is the 24-hour clock.\n\n09:05 on December 4, 2026 → `\"2026-12-04 09:05\"`."},
-  {"id":"w6-p06","week":6,"practice":"practice_06_date_substitution.py","title":"Format a slash date with `%`","question":"Which directives create an `MM/DD/YYYY` date using percent string substitution?","answer":"Use `%` placeholders for zero-padded month and day and a four-digit year: `%02d/%02d/%04d`, then provide month, day, and year.\n\nDecember 4, 2026 → `\"12/04/2026\"`."},
-  {"id":"w6-p07","week":6,"practice":"practice_07_time_substitution.py","title":"Format a 24-hour clock with `%`","question":"How do you format hour and minute as zero-padded `HH:MM` using `%`?","answer":"Use `%02d:%02d` with the hour and minute.\n\n9:05 → `\"09:05\"`."},
-  {"id":"w6-p08","week":6,"practice":"practice_08_datetime_substitution.py","title":"Format a timestamp with `%`","question":"How do you combine a slash date and 24-hour time into `MM/DD/YYYY at HH:MM`?","answer":"Use a percent-format string with zero-padded month, day, hour, minute and a four-digit year, then pass the datetime parts in matching order.\n\nDecember 4, 2026 at 09:05 → `\"12/04/2026 at 09:05\"`."},
-  {"id":"w6-p09","week":6,"practice":"practice_09_time_with_seconds.py","title":"Include seconds in a clock","question":"What percent-format pattern produces `HH:MM:SS`?","answer":"Use `%02d:%02d:%02d` and provide hour, minute, and second.\n\n9:05:07 → `\"09:05:07\"`."},
-  {"id":"w6-p10","week":6,"practice":"practice_10_written_date.py","title":"Write out a date","question":"How do you format a date like `December 04, 2026` with `strftime`?","answer":"Use `%B %d, %Y`: full month name, zero-padded day, four-digit year.\n\nDecember 4, 2026 → `\"December 04, 2026\"`."},
-  {"id":"w6-p11","week":6,"practice":"practice_11_readable_timestamp.py","title":"Make a readable timestamp","question":"Which `strftime` directives format `Month DD, YYYY at hh:mm AM/PM`?","answer":"Use `%B %d, %Y at %I:%M %p`. `%I` is a 12-hour clock and `%p` is AM or PM.\n\n`December 04, 2026 at 06:20 PM`."},
-  {"id":"w6-p12","week":6,"practice":"practice_12_full_timestamp.py","title":"Format a full timestamp","question":"How do you use `%` string substitution to build `MM/DD/YYYY HH:MM:SS`?","answer":"Use the `%` operator with placeholders in this order: month, day, year, hour, minute, second. Zero-pad each value and use four digits for the year.\n\nDecember 6, 2026 at 18:09:15 → `\"12/06/2026 18:09:15\"`."},
-  {"id":"w6-p13","week":6,"practice":"practice_13_iso_timestamp_substitution.py","title":"Format an ISO timestamp with `%`","question":"How do you create `YYYY-MM-DD HH:MM:SS` using percent string substitution?","answer":"Use `%04d-%02d-%02d %02d:%02d:%02d` and provide year, month, day, hour, minute, and second in order.\n\nDecember 4, 2026 at 09:05:07 → `\"2026-12-04 09:05:07\"`."}
+  {
+    "id": "w1-p04",
+    "week": 1,
+    "practice": "practice_04_coin_pouch.py",
+    "title": "Multiplication",
+    "question": "How can multiplication calculate a total from equal-sized groups?",
+    "answer": "Multiplication is useful when several groups all contain the same amount. Multiply the amount in one group by the number of groups, then return or store the total.\n\n```python\ndef group_total(items_per_group, group_count):\n    return items_per_group * group_count\n\nprint(group_total(4, 3))  # 12\n```"
+  },
+  {
+    "id": "w1-p05",
+    "week": 1,
+    "practice": "practice_05_lantern.py",
+    "title": "Conditionals",
+    "question": "How does an if/else statement choose between two outcomes?",
+    "answer": "An `if` statement runs code only when its condition is true. Add `else` to choose a second path when the condition is false. Conditions often use comparisons such as `>`, `==`, or `<=`.\n\n```python\ndef describe_number(value):\n    if value > 0:\n        return \"positive\"\n    else:\n        return \"zero or negative\"\n\nprint(describe_number(5))  # positive\n```"
+  },
+  {
+    "id": "w1-p06",
+    "week": 1,
+    "practice": "practice_06_herb_garden.py",
+    "title": "Counting with loops",
+    "question": "How can a loop count items that match a condition?",
+    "answer": "A counter is an integer variable that changes as a loop processes data. Initialize it before the loop, check each item, and increment it only when the condition is true. Return the counter after the loop finishes.\n\n```python\ndef count_matches(items, target):\n    count = 0\n    for item in items:\n        if item == target:\n            count += 1\n    return count\n\nprint(count_matches([\"a\", \"b\", \"a\"], \"a\"))  # 2\n```"
+  },
+  {
+    "id": "w1-p07",
+    "week": 1,
+    "practice": "practice_07_star_map.py",
+    "title": "String concatenation",
+    "question": "What does concatenation mean when working with strings?",
+    "answer": "Concatenation joins strings end to end. Use `+` when you want to combine a fixed string with text stored in a variable. Include spaces inside a string where they should appear in the result.\n\n```python\ndef make_greeting(name):\n    return \"Hello, \" + name\n\nmessage = make_greeting(\"Sam\")\nprint(message)  # Hello, Sam\n```"
+  },
+  {
+    "id": "w1-p08",
+    "week": 1,
+    "practice": "practice_08_robot_badge.py",
+    "title": "String methods",
+    "question": "How can you transform the capitalization of a string?",
+    "answer": "String methods transform text and return a new string. `.upper()` changes lowercase letters to uppercase; assigning the result is useful when you need to keep it. The original string itself is not changed.\n\n```python\nmessage = \"Python is fun\"\nshouted = message.upper()\n\nprint(shouted)  # PYTHON IS FUN\nprint(message)  # Python is fun\n```"
+  },
+  {
+    "id": "w1-p09",
+    "week": 1,
+    "practice": "practice_09_space_cargo.py",
+    "title": "Counters and equality",
+    "question": "What is a counter, and how can a loop use one?",
+    "answer": "A counter keeps track of how many items pass a test. Start it at zero, compare each item with the target value, and add one for every match. This pattern works with strings, numbers, and other comparable values.\n\n```python\ndef count_target(values, target):\n    total = 0\n    for value in values:\n        if value == target:\n            total += 1\n    return total\n\nprint(count_target([2, 5, 2, 2], 2))  # 3\n```"
+  },
+  {
+    "id": "w1-p1-1",
+    "week": 1,
+    "practice": "practice_1_1_treasure_tag.py",
+    "title": "Combining fixed and variable text",
+    "question": "How can a program add a label before text stored in a variable?",
+    "answer": "To add a label before a variable value, concatenate a prefix string and the value. Keep the punctuation and trailing space in the prefix so the output is readable.\n\n```python\ndef label_value(value):\n    prefix = \"Result: \"\n    return prefix + value\n\nprint(label_value(\"complete\"))  # Result: complete\n```"
+  },
+  {
+    "id": "w1-p1-2",
+    "week": 1,
+    "practice": "practice_1_2_owl_name.py",
+    "title": "The len function",
+    "question": "What does Python’s `len()` function return for a string?",
+    "answer": "`len()` is a built-in function that returns the number of items in a sequence. For a string, each character counts, including spaces and punctuation.\n\n```python\ndef text_length(text):\n    return len(text)\n\nprint(text_length(\"hi there\"))  # 8\nprint(text_length(\"Python\"))   # 6\n```"
+  },
+  {
+    "id": "w1-p1",
+    "week": 1,
+    "practice": "practice_1_functions.py",
+    "title": "Function parameters and return values",
+    "question": "What is the difference between returning a value and printing it?",
+    "answer": "A parameter is a named input to a function. A function can use its inputs to calculate a value and send that value back with `return`. Printing displays text for a person; returning makes a value available to other code.\n\n```python\ndef double(number):\n    return number * 2\n\nresult = double(4)\nprint(result)  # 8\n```"
+  },
+  {
+    "id": "w1-p2-1",
+    "week": 1,
+    "practice": "practice_2_1_magic_spoons.py",
+    "title": "Subtraction",
+    "question": "How can subtraction calculate the amount left after some is removed?",
+    "answer": "Subtraction finds the difference between values or calculates what remains after an amount is taken away. The left operand is the starting value; the right operand is what you subtract.\n\n```python\ndef remaining(starting_amount, amount_used):\n    return starting_amount - amount_used\n\nprint(remaining(10, 3))  # 7\n```"
+  },
+  {
+    "id": "w1-p2-2",
+    "week": 1,
+    "practice": "practice_2_2_rocket_points.py",
+    "title": "Multiplication and repeated groups",
+    "question": "How can multiplication replace repeated addition?",
+    "answer": "Multiplication is a concise way to add an equal amount repeatedly. For example, adding `5` three times is equivalent to multiplying `5` by `3`. This is useful for totals, repeated costs, and grouped quantities.\n\n```python\nvalue_each_time = 5\nnumber_of_times = 3\ntotal = value_each_time * number_of_times\n\nprint(total)  # 15\n```"
+  },
+  {
+    "id": "w1-p2",
+    "week": 1,
+    "practice": "practice_2_arithmetic.py",
+    "title": "Building on a helper function",
+    "question": "Why might one function call another function?",
+    "answer": "A helper function names a calculation so it can be reused. Another function can call it, keep its return value in a variable, and use that value in a larger calculation.\n\n```python\ndef add(first, second):\n    return first + second\n\ndef add_fee(first, second, fee):\n    subtotal = add(first, second)\n    return subtotal + fee\n\nprint(add_fee(4, 6, 2))  # 12\n```"
+  },
+  {
+    "id": "w1-p3",
+    "week": 1,
+    "practice": "practice_3_lists_and_loops.py",
+    "title": "Building lists with loops",
+    "question": "How can a loop create a new list from an existing list?",
+    "answer": "A loop can process every item in a list and build a transformed list with `append()`. You can also use a condition inside the loop to count or select certain items. Keep the new list and the counter as separate variables.\n\n```python\ndef double_values(values):\n    doubled = []\n    for value in values:\n        doubled.append(value * 2)\n    return doubled\n\nprint(double_values([2, 4, 6]))  # [4, 8, 12]\n```"
+  },
+  {
+    "id": "w2-p01",
+    "week": 2,
+    "practice": "practice_01_arithmetic.py",
+    "title": "Addition and function inputs",
+    "question": "How do function parameters make an addition function reusable?",
+    "answer": "Use parameters to make an addition function work with different inputs. A second function can reuse the first function, then add another value to the subtotal. Return each result so other code can use it.\n\n```python\ndef add(first, second):\n    return first + second\n\ndef add_with_extra(first, second, extra):\n    subtotal = add(first, second)\n    return subtotal + extra\n\nprint(add_with_extra(4, 6, 2))  # 12\n```"
+  },
+  {
+    "id": "w2-p02",
+    "week": 2,
+    "practice": "practice_02_magic_spoons.py",
+    "title": "Subtraction",
+    "question": "Which arithmetic operation finds the difference between two values?",
+    "answer": "The subtraction operator is `-`. Order matters: `first - second` means take the second value away from the first. A function can return the difference directly.\n\n```python\ndef difference(first, second):\n    return first - second\n\nprint(difference(9, 4))  # 5\nprint(difference(4, 9))  # -5\n```"
+  },
+  {
+    "id": "w2-p03",
+    "week": 2,
+    "practice": "practice_03_rocket_points.py",
+    "title": "Multiplication",
+    "question": "When is multiplication useful in a program?",
+    "answer": "The multiplication operator is `*`. Use it to scale a value or calculate the total for repeated equal amounts. Naming the inputs makes the purpose of the calculation easier to understand.\n\n```python\ndef total_cost(cost_each, quantity):\n    return cost_each * quantity\n\nprint(total_cost(7, 3))  # 21\n```"
+  },
+  {
+    "id": "w2-p04",
+    "week": 2,
+    "practice": "practice_04_coin_pouch.py",
+    "title": "Groups and multiplication",
+    "question": "How do you calculate a total number of items arranged in equal groups?",
+    "answer": "When each group has the same size, multiply the number of items in one group by the number of groups. This gives the same result as repeated addition with less code.\n\n```python\nitems_per_group = 8\ngroup_count = 4\ntotal_items = items_per_group * group_count\n\nprint(total_items)  # 32\n```"
+  },
+  {
+    "id": "w3-p01",
+    "week": 3,
+    "practice": "practice_01_points_total.py",
+    "title": "Variables and totals",
+    "question": "How can variables make a multi-step calculation easier to follow?",
+    "answer": "Variables give names to values and intermediate results. Breaking a calculation into named steps makes it easier to read, check, and update.\n\n```python\ndef calculate_total(starting_points, tasks_done, points_per_task):\n    earned = tasks_done * points_per_task\n    total = starting_points + earned\n    return total\n\nprint(calculate_total(10, 3, 5))  # 25\n```"
+  },
+  {
+    "id": "w3-p02",
+    "week": 3,
+    "practice": "practice_02_convert_exercise_count.py",
+    "title": "Type conversion",
+    "question": "How do you convert numeric text into an integer?",
+    "answer": "`input()` and data read from files are commonly strings, even when they contain digits. Use `int()` to convert whole-number text to an integer before doing integer arithmetic. The text must represent a valid integer.\n\n```python\ncount_text = \"42\"\ncount = int(count_text)\nnew_count = count + 1\n\nprint(new_count)  # 43\n```"
+  },
+  {
+    "id": "w3-p03",
+    "week": 3,
+    "practice": "practice_03_goal_reached.py",
+    "title": "Comparisons and Booleans",
+    "question": "What does a comparison expression evaluate to?",
+    "answer": "Comparison operators such as `==`, `<`, and `>=` evaluate to a Boolean: `True` or `False`. You can return that result directly from a function or use it in an `if` statement.\n\n```python\ndef meets_target(value, target):\n    return value >= target\n\nprint(meets_target(10, 8))  # True\nprint(meets_target(6, 8))   # False\n```"
+  },
+  {
+    "id": "w3-p04",
+    "week": 3,
+    "practice": "practice_04_print_summary.py",
+    "title": "Printing and returning",
+    "question": "When should a function print a result, and when should it return one?",
+    "answer": "`print()` sends a value to the output for a person to see. `return` sends a value back to the code that called the function. Use the one that matches the job: displaying information or providing a reusable result.\n\n```python\ndef make_message(name):\n    return \"Hello, \" + name\n\nmessage = make_message(\"Lee\")\nprint(message)\n```"
+  },
+  {
+    "id": "w4-p01",
+    "week": 4,
+    "practice": "practice_01_meal_total.py",
+    "title": "Percentages and rounding",
+    "question": "How can a decimal rate represent a percentage increase?",
+    "answer": "To increase a number by a percentage, convert the percentage to a decimal rate and multiply by `1 + rate`. For example, 8% is `0.08`. `round(value, 2)` rounds a number to two decimal places, but it does not add trailing zeroes for display.\n\n```python\ndef add_rate(amount, rate):\n    return amount * (1 + rate)\n\nsubtotal = add_rate(25.00, 0.08)\nrounded_total = round(subtotal, 2)\nprint(rounded_total)  # 27.0\nprint(f\"{rounded_total:.2f}\")  # 27.00\n```"
+  },
+  {
+    "id": "w4-p02",
+    "week": 4,
+    "practice": "practice_02_signal_character.py",
+    "title": "String indexing",
+    "question": "How does Python select one character from a string?",
+    "answer": "A string index is the position of a character, written in square brackets. Python uses zero-based indexing: index `0` is the first character, index `1` is the second, and so on.\n\n```python\ntext = \"Python\"\nfirst = text[0]\nthird = text[2]\n\nprint(first)  # P\nprint(third)  # t\n```"
+  },
+  {
+    "id": "w4-p03",
+    "week": 4,
+    "practice": "practice_03_robot_badge_edges.py",
+    "title": "Negative indexes",
+    "question": "How can an index select a character from the end of a string?",
+    "answer": "Negative indexes count backward from the end of a sequence. `-1` selects the last item, `-2` the item before it, and so forth. This is useful when the sequence length can vary.\n\n```python\ntext = \"Python\"\nfirst = text[0]\nlast = text[-1]\nedges = first + last\n\nprint(edges)  # Pn\n```"
+  },
+  {
+    "id": "w4-p04",
+    "week": 4,
+    "practice": "practice_04_decode_beacon.py",
+    "title": "Selecting characters by index",
+    "question": "How can you combine characters selected from different string positions?",
+    "answer": "You can select individual characters by index and combine them into a new string. Since indexing starts at zero, positions `0`, `2`, and `4` refer to the first, third, and fifth characters.\n\n```python\ntext = \"abcdef\"\nselected = text[0] + text[2] + text[4]\n\nprint(selected)  # ace\n```"
+  },
+  {
+    "id": "w4-p05",
+    "week": 4,
+    "practice": "practice_05_string_formatting_percent.py",
+    "title": "Percent string formatting",
+    "question": "How does the `%` operator insert values into a format string?",
+    "answer": "Percent-style formatting puts values into a template string. `%s` is for text and `%d` is for integers. The value after `%` is substituted into the placeholder. Newer code often uses f-strings, but this syntax appears in existing Python code.\n\n```python\nname = \"Riley\"\ncount = 3\nmessage = \"%s completed %d tasks\" % (name, count)\n\nprint(message)  # Riley completed 3 tasks\n```"
+  },
+  {
+    "id": "w4-p06",
+    "week": 4,
+    "practice": "practice_06_multiple_string_formatting.py",
+    "title": "Formatting multiple values",
+    "question": "How do you insert several values with percent-style string formatting?",
+    "answer": "For multiple placeholders, pass a tuple of values after the `%` operator. Each value fills the corresponding placeholder from left to right, so keep the order consistent.\n\n```python\nfirst = \"Ada\"\nrole = \"student\"\nmessage = \"%s is a %s\" % (first, role)\n\nprint(message)  # Ada is a student\n```"
+  },
+  {
+    "id": "w5-p01",
+    "week": 5,
+    "practice": "practice_01_spam_and_eggs.py",
+    "title": "Joining strings",
+    "question": "How can the `+` operator combine multiple strings?",
+    "answer": "The `+` operator concatenates strings in order. A space is just another character, so include it in one of the strings when words should be separated.\n\n```python\nfirst = \"data\"\nsecond = \"science\"\nphrase = first + \" \" + second\n\nprint(phrase)  # data science\n```"
+  },
+  {
+    "id": "w5-p02",
+    "week": 5,
+    "practice": "practice_02_robot_greeting.py",
+    "title": "Combining text and variables",
+    "question": "How can a string include both fixed text and a variable value?",
+    "answer": "A function can combine a parameter with fixed text to create a message. Because the changing value is an input, the same function works for many names or values.\n\n```python\ndef greet(name):\n    return \"Hello, \" + name + \"!\"\n\nprint(greet(\"Sam\"))  # Hello, Sam!\nprint(greet(\"Alex\"))  # Hello, Alex!\n```"
+  },
+  {
+    "id": "w5-p03",
+    "week": 5,
+    "practice": "practice_03_beacon_message.py",
+    "title": "Separators in strings",
+    "question": "How can you add spaces or words between values when joining strings?",
+    "answer": "When concatenating several values, add separator strings between them. Put spaces or words inside the separator so the final text reads naturally.\n\n```python\ndef describe_location(subject, place):\n    return subject + \" from \" + place\n\nprint(describe_location(\"A message\", \"home\"))\n# A message from home\n```"
+  },
+  {
+    "id": "w5-p04",
+    "week": 5,
+    "practice": "practice_04_mission_label.py",
+    "title": "Formatting a string from several values",
+    "question": "How can a program combine multiple values into a labeled string?",
+    "answer": "For a message with several fields, combine each label with its value and add a separator between fields. If the format becomes hard to read, use a format string instead of a long chain of `+` operators.\n\n```python\ndef make_label(name, role):\n    return \"Name: \" + name + \" | Role: \" + role\n\nprint(make_label(\"Kai\", \"student\"))\n# Name: Kai | Role: student\n```"
+  },
+  {
+    "id": "w5-p05",
+    "week": 5,
+    "practice": "practice_05_uppercase_signal.py",
+    "title": "Uppercase strings",
+    "question": "What does the string method `.upper()` do?",
+    "answer": "`.upper()` returns a copy of a string with its letters converted to uppercase. It does not change the original string, so store or return the result if you need it later.\n\n```python\ndef normalize_code(code):\n    return code.upper()\n\nnormalized = normalize_code(\"ab-12\")\nprint(normalized)  # AB-12\n```"
+  },
+  {
+    "id": "w5-p06",
+    "week": 5,
+    "practice": "practice_06_lowercase_message.py",
+    "title": "Lowercase strings",
+    "question": "What does the string method `.lower()` do?",
+    "answer": "`.lower()` returns a copy of a string with its letters converted to lowercase. Lowercasing both strings is a common way to make a comparison ignore letter case.\n\n```python\ndef same_word(first, second):\n    return first.lower() == second.lower()\n\nprint(same_word(\"Python\", \"PYTHON\"))  # True\n```"
+  },
+  {
+    "id": "w5-p07",
+    "week": 5,
+    "practice": "practice_07_count_characters.py",
+    "title": "String length",
+    "question": "How do you find the length of a string?",
+    "answer": "Use `len()` to get the number of characters in a string. Spaces and punctuation count too. The function returns an integer, so you can store it, compare it, or include it in another result.\n\n```python\ntext = \"hello world\"\ncharacter_count = len(text)\n\nprint(character_count)  # 11\n```"
+  },
+  {
+    "id": "w5-p08",
+    "week": 5,
+    "practice": "practice_08_normalize_and_count.py",
+    "title": "Returning multiple values",
+    "question": "How can a function return two related results?",
+    "answer": "A function can return multiple related results together in a tuple. Compute each result, then separate them with commas in the return statement. The caller can unpack the tuple into variables.\n\n```python\ndef normalize_and_count(text):\n    normalized = text.lower()\n    return normalized, len(normalized)\n\nword, size = normalize_and_count(\"Python\")\nprint(word)  # python\nprint(size)  # 6\n```"
+  },
+  {
+    "id": "w6-p01",
+    "week": 6,
+    "practice": "practice_01_current_time.py",
+    "title": "The datetime module",
+    "question": "How can Python represent the current date and time?",
+    "answer": "The `datetime` module provides objects and functions for working with dates and times. `datetime.now()` creates a datetime object for the current local moment. You can return the object or format it for display.\n\n```python\nfrom datetime import datetime\n\ndef current_moment():\n    return datetime.now()\n\nprint(current_moment())\n```"
+  },
+  {
+    "id": "w6-p02",
+    "week": 6,
+    "practice": "practice_02_date_parts.py",
+    "title": "Reading date attributes",
+    "question": "How do you access the year, month, and day in a datetime object?",
+    "answer": "A datetime object stores date and time fields as attributes. Read `.year`, `.month`, and `.day` to access the date. Return the fields in a tuple when you want to keep them together.\n\n```python\nfrom datetime import datetime\n\ndef date_parts(moment):\n    return moment.year, moment.month, moment.day\n\nmoment = datetime(2026, 12, 6)\nprint(date_parts(moment))  # (2026, 12, 6)\n```"
+  },
+  {
+    "id": "w6-p03",
+    "week": 6,
+    "practice": "practice_03_time_parts.py",
+    "title": "Reading time attributes",
+    "question": "How do you access the hour, minute, and second in a datetime object?",
+    "answer": "Read `.hour`, `.minute`, and `.second` from a datetime object to get its time fields. They are integers, so you can use them in calculations or pass them to a formatter.\n\n```python\nfrom datetime import datetime\n\ndef time_parts(moment):\n    return moment.hour, moment.minute, moment.second\n\nmoment = datetime(2026, 12, 6, 14, 5, 7)\nprint(time_parts(moment))  # (14, 5, 7)\n```"
+  },
+  {
+    "id": "w6-p04",
+    "week": 6,
+    "practice": "practice_04_format_date.py",
+    "title": "Formatting dates with strftime",
+    "question": "What is `strftime()` used for?",
+    "answer": "`strftime()` formats a datetime as text. Its format string contains directives beginning with `%`; each directive represents part of the date or time. `%Y`, `%m`, and `%d` mean four-digit year, zero-padded month, and zero-padded day.\n\n```python\nfrom datetime import datetime\n\ndef format_date(moment):\n    return moment.strftime(\"%Y-%m-%d\")\n\nmoment = datetime(2026, 12, 6)\nprint(format_date(moment))  # 2026-12-06\n```"
+  },
+  {
+    "id": "w6-p05",
+    "week": 6,
+    "practice": "practice_05_format_datetime.py",
+    "title": "Formatting date and time",
+    "question": "Which `strftime()` directives format a date followed by a 24-hour time?",
+    "answer": "Combine `strftime()` directives and literal separators to choose the output order. `%H` is a 24-hour hour, `%M` is minutes, and lowercase `%m` is the month. The uppercase and lowercase directives have different meanings.\n\n```python\nfrom datetime import datetime\n\ndef format_date_time(moment):\n    return moment.strftime(\"%Y-%m-%d %H:%M\")\n\nmoment = datetime(2026, 12, 6, 14, 5)\nprint(format_date_time(moment))  # 2026-12-06 14:05\n```"
+  },
+  {
+    "id": "w6-p06",
+    "week": 6,
+    "practice": "practice_06_date_substitution.py",
+    "title": "Zero-padding numbers",
+    "question": "How can percent-style formatting pad a number with leading zeroes?",
+    "answer": "The `%` operator can substitute integer values into a string. In a placeholder such as `%02d`, `d` means integer and `02` requests a minimum width of two with a leading zero. Use a tuple when there are several values.\n\n```python\nmonth, day, year = 3, 7, 2026\nformatted = \"%02d/%02d/%04d\" % (month, day, year)\n\nprint(formatted)  # 03/07/2026\n```"
+  },
+  {
+    "id": "w6-p07",
+    "week": 6,
+    "practice": "practice_07_time_substitution.py",
+    "title": "Formatting integers as time",
+    "question": "How can a format string keep a one-digit hour or minute two digits wide?",
+    "answer": "Use a zero-padded integer placeholder for each time field. `%02d` keeps a one-digit value two characters wide, and the separators are ordinary characters in the template.\n\n```python\nhour, minute = 9, 5\nclock_time = \"%02d:%02d\" % (hour, minute)\n\nprint(clock_time)  # 09:05\n```"
+  },
+  {
+    "id": "w6-p08",
+    "week": 6,
+    "practice": "practice_08_datetime_substitution.py",
+    "title": "Matching placeholders to values",
+    "question": "Why does the order of values matter in percent-style formatting?",
+    "answer": "A format string can mix literal text with several placeholders. The tuple after `%` must contain the values in the same left-to-right order as the fields in the template.\n\n```python\nmonth, day, year = 3, 7, 2026\nhour, minute = 9, 5\ntimestamp = \"%02d/%02d/%04d at %02d:%02d\" % (\n    month, day, year, hour, minute\n)\nprint(timestamp)  # 03/07/2026 at 09:05\n```"
+  },
+  {
+    "id": "w6-p09",
+    "week": 6,
+    "practice": "practice_09_time_with_seconds.py",
+    "title": "Formatting seconds",
+    "question": "How can a time string show hours, minutes, and seconds with consistent widths?",
+    "answer": "Use one placeholder for each time field and keep them in hour, minute, second order. The `02` width keeps values such as `5` visually aligned as `05`.\n\n```python\nhour, minute, second = 9, 5, 7\nclock_time = \"%02d:%02d:%02d\" % (hour, minute, second)\n\nprint(clock_time)  # 09:05:07\n```"
+  },
+  {
+    "id": "w6-p10",
+    "week": 6,
+    "practice": "practice_10_written_date.py",
+    "title": "Readable dates with strftime",
+    "question": "How can `strftime()` show a month name instead of a month number?",
+    "answer": "`strftime()` supports both numeric and written date parts. `%B` gives the full month name, `%d` gives a zero-padded day, and `%Y` gives a four-digit year. Text such as commas and spaces stays literal.\n\n```python\nfrom datetime import datetime\n\ndef written_date(moment):\n    return moment.strftime(\"%B %d, %Y\")\n\nmoment = datetime(2026, 12, 6)\nprint(written_date(moment))  # December 06, 2026\n```"
+  },
+  {
+    "id": "w6-p11",
+    "week": 6,
+    "practice": "practice_11_readable_timestamp.py",
+    "title": "12-hour time and AM/PM",
+    "question": "Which `strftime()` directives show a 12-hour clock with AM or PM?",
+    "answer": "Use `%I` for a zero-padded 12-hour clock and `%p` for the AM/PM marker. Use `%H` instead when you want a 24-hour clock.\n\n```python\nfrom datetime import datetime\n\ndef readable_time(moment):\n    return moment.strftime(\"%I:%M %p\")\n\nmoment = datetime(2026, 12, 6, 14, 5)\nprint(readable_time(moment))  # 02:05 PM\n```"
+  },
+  {
+    "id": "w6-p12",
+    "week": 6,
+    "practice": "practice_12_full_timestamp.py",
+    "title": "Formatting several datetime values",
+    "question": "How can percent-style formatting combine several numeric date and time fields?",
+    "answer": "For percent-style formatting, create one integer placeholder for each date or time field and pass a tuple in the same order. Give the year a four-character width; use two-character zero-padded fields for the others.\n\n```python\nmonth, day, year = 3, 7, 2026\nhour, minute, second = 9, 5, 7\npattern = \"%02d/%02d/%04d %02d:%02d:%02d\"\nformatted = pattern % (month, day, year, hour, minute, second)\nprint(formatted)  # 03/07/2026 09:05:07\n```"
+  },
+  {
+    "id": "w6-p13",
+    "week": 6,
+    "practice": "practice_13_iso_timestamp_substitution.py",
+    "title": "Date and time formats",
+    "question": "How can you arrange numeric date and time fields in an ISO-style order?",
+    "answer": "An ISO-style timestamp places the year first, followed by month and day, then the time. Match each placeholder to the corresponding value and use zero-padding to keep the fields aligned.\n\n```python\nyear, month, day = 2026, 3, 7\nhour, minute, second = 9, 5, 7\npattern = \"%04d-%02d-%02d %02d:%02d:%02d\"\nformatted = pattern % (year, month, day, hour, minute, second)\nprint(formatted)  # 2026-03-07 09:05:07\n```"
+  }
 ]

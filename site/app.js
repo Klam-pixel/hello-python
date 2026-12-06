@@ -116,13 +116,32 @@ function formatInlineCode(text) {
 }
 
 function renderAnswer(text) {
-  const paragraphs = text.split(/\n\s*\n/);
-  ui.answer.replaceChildren(...paragraphs.map((paragraphText) => {
-    const paragraph = document.createElement("p");
-    paragraph.append(formatInlineCode(paragraphText));
-    paragraph.style.margin = "0 0 11px";
-    return paragraph;
-  }));
+  const fragment = document.createDocumentFragment();
+  const codeBlocks = /```(?:python)?\s*\n([\s\S]*?)```/g;
+  let lastIndex = 0;
+  let match;
+
+  function appendParagraphs(value) {
+    for (const textPart of value.trim().split(/\n\s*\n/)) {
+      if (!textPart) continue;
+      const paragraph = document.createElement("p");
+      paragraph.append(formatInlineCode(textPart));
+      fragment.append(paragraph);
+    }
+  }
+
+  while ((match = codeBlocks.exec(text)) !== null) {
+    appendParagraphs(text.slice(lastIndex, match.index));
+    const pre = document.createElement("pre");
+    pre.className = "answer-code";
+    const code = document.createElement("code");
+    code.textContent = match[1].replace(/\n$/, "");
+    pre.append(code);
+    fragment.append(pre);
+    lastIndex = codeBlocks.lastIndex;
+  }
+  appendParagraphs(text.slice(lastIndex));
+  ui.answer.replaceChildren(fragment);
 }
 
 function renderProgress() {
